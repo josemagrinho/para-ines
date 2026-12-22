@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Spoiler-free title & link previews for WhatsApp / iMessage -->
+  <title>A Little Surprise for Inês</title>
+  <meta name="description" content="Special delivery for Inês. Tap to break the wax seal and open your surprise." />
+  <meta property="og:title" content="For Inês — Special Delivery" />
+  <meta property="og:description" content="Tap to break the seal and unwrap your surprise…" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#FBF5E8" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Fonts matching the video's handcrafted storybook & vintage banner personality -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-paper">
+  <!-- Full-viewport paper confetti canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle starry twilight layer (fades in during the video stage) -->
+  <div class="twilight-sky" aria-hidden="true">
+    <div class="stars-layer"></div>
+  </div>
+
+  <!-- Festive paper-craft bunting along the top (echoes the video's finale) -->
+  <header class="bunting-header" aria-hidden="true">
+    <svg class="bunting-svg" viewBox="0 0 1200 76" preserveAspectRatio="none">
+      <path d="M -20 8 Q 300 48 600 18 Q 900 50 1220 8" fill="none" stroke="#9B8269" stroke-width="2" stroke-dasharray="4 3" opacity="0.65" />
+      <g class="bunting-flags">
+        <polygon points="35,14 82,22 52,60" fill="#D94B52" />
+        <polygon points="102,24 150,30 121,68" fill="#E8B44C" />
+        <polygon points="170,31 218,35 190,72" fill="#52A3AE" />
+        <polygon points="238,35 286,36 260,74" fill="#DF6B8F" />
+        <polygon points="308,35 356,33 333,71" fill="#F2E2C4" />
+        <polygon points="376,31 424,26 403,65" fill="#D94B52" />
+        <polygon points="444,24 492,19 472,58" fill="#52A3AE" />
+        <polygon points="512,18 560,15 540,54" fill="#E8B44C" />
+        <polygon points="580,15 628,16 604,55" fill="#DF6B8F" />
+        <polygon points="648,18 696,24 669,62" fill="#52A3AE" />
+        <polygon points="716,26 764,31 736,69" fill="#D94B52" />
+        <polygon points="784,32 832,35 805,73" fill="#E8B44C" />
+        <polygon points="852,35 900,35 876,73" fill="#F2E2C4" />
+        <polygon points="920,34 968,31 946,69" fill="#DF6B8F" />
+        <polygon points="988,29 1036,24 1015,63" fill="#52A3AE" />
+        <polygon points="1056,22 1104,15 1084,54" fill="#D94B52" />
+        <polygon points="1124,13 1172,6 1152,46" fill="#E8B44C" />
+      </g>
+    </svg>
+  </header>
+
+  <!-- Subtle floating reset pill when past stage 1 -->
+  <button id="rewrap-top-btn" class="floating-pill" type="button" hidden aria-label="Re-wrap the gift">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="1 4 1 10 7 10"></polyline>
+      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+    </svg>
+    <span>Re-wrap gift</span>
+  </button>
+
+  <main class="page-shell">
+    <!-- =========================================================
+         ACT I: THE SEALED GIFT ENVELOPE (100% SPOILER-FREE)
+         ========================================================= -->
+    <section id="stage-envelope" class="stage stage--active" aria-label="Wrapped gift envelope">
+      <div class="stage-intro">
+        <span class="pill-badge">
+          <span class="pill-dot" aria-hidden="true"></span>
+          Special Delivery · Handle with Curiosity
+        </span>
+        <h1 class="hero-title">You've got mail, <em>Inês</em></h1>
+        <p class="hero-subtitle">A little gift is waiting inside. Make sure your sound is on before you open it.</p>
+      </div>
+
+      <div class="envelope-scene">
+        <!-- Decorative floating paper clouds (paper-craft motif from the video) -->
+        <svg class="paper-cloud cloud-left" viewBox="0 0 160 80" aria-hidden="true">
+          <path d="M26 64 H134 C147 64 156 55 156 44 C156 34 148 26 138 25 C135 12 123 4 109 4 C96 4 85 11 80 22 C75 18 68 16 61 16 C45 16 33 27 32 42 C22 43 14 50 14 57 C14 61 19 64 26 64 Z" fill="#FFFDF8" />
+        </svg>
+        <svg class="paper-cloud cloud-right" viewBox="0 0 160 80" aria-hidden="true">
+          <path d="M26 64 H134 C147 64 156 55 156 44 C156 34 148 26 138 25 C135 12 123 4 109 4 C96 4 85 11 80 22 C75 18 68 16 61 16 C45 16 33 27 32 42 C22 43 14 50 14 57 C14 61 19 64 26 64 Z" fill="#FFFDF8" />
+        </svg>
+
+        <div id="envelope-card" class="envelope" role="region" aria-label="Sealed gift envelope for Inês">
+          <!-- Airmail frame stripes -->
+          <div class="envelope-airmail-border" aria-hidden="true"></div>
+
+          <!-- Inner peeking stationery card -->
+          <div class="envelope-letter-peek" aria-hidden="true">
+            <div class="peek-lines">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <!-- Envelope front pocket -->
+          <div class="envelope-body">
+            <!-- Vintage postage stamp -->
+            <div class="postage-stamp" aria-hidden="true">
+              <div class="stamp-inner">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                </svg>
+                <span class="stamp-label">FIRST CLASS</span>
+                <span class="stamp-sub">WITH LOVE</span>
+              </div>
+            </div>
+
+            <!-- Postmark rings -->
+            <div class="postmark" aria-hidden="true">
+              <span>PRIORITY</span>
+              <span>SURPRISE</span>
+            </div>
+
+            <!-- Handwritten recipient address -->
+            <div class="envelope-address">
+              <span class="address-to">TO:</span>
+              <span class="address-name">Inês</span>
+              <span class="address-note">Do not peek until sound is on!</span>
+            </div>
+
+            <!-- Ribbon twine -->
+            <div class="ribbon-h" aria-hidden="true"></div>
+            <div class="ribbon-v" aria-hidden="true"></div>
+          </div>
+
+          <!-- Envelope top triangular flap -->
+          <div class="envelope-flap" aria-hidden="true"></div>
+
+          <!-- Interactive Wax Seal Button -->
+          <button id="wax-seal-btn" class="wax-seal" type="button" aria-label="Tap the wax seal to open your gift">
+            <span class="wax-halo" aria-hidden="true"></span>
+            <span class="wax-disc">
+              <span class="wax-ring">
+                <svg class="wax-heart" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="envelope-cta-hint">
+          <button id="open-envelope-text-btn" class="tap-hint-btn" type="button">
+            <span>Tap the wax seal to open</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <div class="sound-reminder">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span>Best experienced with sound on</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT II: THE ANTICIPATION NOTE CARD (STILL SPOILER-FREE!)
+         ========================================================= -->
+    <section id="stage-note" class="stage" hidden aria-label="Personal note before the surprise video">
+      <article class="note-card">
+        <div class="washi-tape tape-top-center" aria-hidden="true"></div>
+        <div class="note-stripe-accent" aria-hidden="true"></div>
+
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <h2 class="note-heading">Ready for an adventure, <em>Inês</em>?</h2>
+
+        <div class="note-body">
+          <p>
+            Pack your favourite scarf, bring your camera, and clear your calendar for a few unforgettable winter days together.
+          </p>
+          <p>
+            Instead of just telling you what I've been planning, I made a little film to show you where we're headed — and a couple of very special nights I couldn't wait to share with you.
+          </p>
+        </div>
+
+        <!-- Subtle non-spoiling teaser pills -->
+        <div class="mystery-clues" aria-label="Three mystery clues">
+          <div class="clue-chip">
+            <span class="clue-num">01</span>
+            <span class="clue-text">A getaway flight</span>
+          </div>
+          <div class="clue-chip">
+            <span class="clue-num">02</span>
+            <span class="clue-text">A touch of magic</span>
+          </div>
+          <div class="clue-chip">
+            <span class="clue-num">03</span>
+            <span class="clue-text">A night to sing &amp; dance</span>
+          </div>
+        </div>
+
+        <div class="note-actions">
+          <button id="play-surprise-btn" class="btn-primary btn-glow" type="button">
+            <span class="btn-play-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </span>
+            <span>Press Play on Your Surprise</span>
+          </button>
+          <span class="volume-tip">Turn your volume up — your keepsake unlocks right after!</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- =========================================================
+         ACT III: THE FAIRY-LIT VIDEO SURPRISE STAGE
+         ========================================================= -->
+    <section id="stage-cinema" class="stage stage--cinema" hidden aria-label="Surprise video player">
+      <div class="cinema-header">
+        <span class="cinema-eyebrow">NOW PLAYING · MADE JUST FOR YOU</span>
+        <h2 class="cinema-title">Sit back, press play &amp; enjoy ✨</h2>
+      </div>
+
+      <div class="cinema-frame-wrap">
+        <!-- Warm glowing fairy lights draped across the top of the cinema screen -->
+        <div class="fairy-lights" aria-hidden="true">
+          <svg class="fairy-wire" viewBox="0 0 800 46" preserveAspectRatio="none">
+            <path d="M 0 8 Q 200 44 400 18 Q 600 44 800 8" fill="none" stroke="rgba(255,232,175,0.45)" stroke-width="2" />
+          </svg>
+          <span class="bulb b1"></span>
+          <span class="bulb b2"></span>
+          <span class="bulb b3"></span>
+          <span class="bulb b4"></span>
+          <span class="bulb b5"></span>
+          <span class="bulb b6"></span>
+          <span class="bulb b7"></span>
+          <span class="bulb b8"></span>
+          <span class="bulb b9"></span>
+        </div>
+
+        <div class="cinema-polaroid">
+          <div class="video-aspect">
+            <video
+              id="surprise-video"
+              src="assets/video-ines.mp4"
+              controls
+              playsinline
+              preload="auto"
+            >
+              Your browser does not support HTML5 video.
+            </video>
+
+            <!-- Custom big play overlay if browser paused autoplay -->
+            <button id="video-play-overlay" class="video-overlay-btn" type="button" hidden aria-label="Play surprise video">
+              <span class="overlay-circle">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="7 4 20 12 7 20 7 4"></polygon>
+                </svg>
+              </span>
+              <span class="overlay-label">Tap to start the film</span>
+            </button>
+          </div>
+
+          <div class="cinema-caption-bar">
+            <span class="cinema-handwritten">For Inês ♥</span>
+            <span id="video-status-text" class="cinema-status">Watch to the end to unlock your keepsake</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle manual reveal link (for repeat visits or quick previewing) -->
+      <div class="cinema-footer-controls">
+        <button id="unlock-keepsake-btn" class="ghost-cinema-btn" type="button">
+          <span id="unlock-btn-label">Already watched? Reveal keepsake ↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT IV: THE UNLOCKED KEEPSAKE SCRAPBOOK
+         (Hidden completely until the video finishes or is unlocked!)
+         ========================================================= -->
+    <section id="keepsake" class="keepsake" hidden aria-label="Your London surprise keepsake">
+      <!-- Save the Date Finale Banner -->
+      <div class="save-date-hero reveal-item">
+        <div class="ribbon-banner">
+          <span class="ribbon-wing left" aria-hidden="true"></span>
+          <div class="ribbon-core">
+            <span class="ribbon-kicker">IT'S OFFICIAL · SURPRISE UNLOCKED</span>
+            <h2 class="ribbon-title">SAVE <em>the</em> DATE</h2>
+            <p class="ribbon-dates">21 to 26 January</p>
+          </div>
+          <span class="ribbon-wing right" aria-hidden="true"></span>
+        </div>
+
+        <p class="save-date-sub">
+          We're going to <strong>London</strong> — complete with wizarding-world magic and an ABBA-fuelled Greek island party!
+        </p>
+
+        <!-- Live Countdown Flip-Cards -->
+        <div class="countdown-card" aria-label="Countdown to departure">
+          <p class="countdown-label" id="countdown-heading">COUNTING DOWN TO GATE 1</p>
+          <div class="countdown-grid">
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-days">--</span>
+              <span class="cd-name">Days</span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-hours">--</span>
+              <span class="cd-name">Hours</span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-mins">--</span>
+              <span class="cd-name">Minutes</span>
+            </div>
+            <span class="cd-sep" aria-hidden="true">:</span>
+            <div class="cd-unit">
+              <span class="cd-value" id="cd-secs">--</span>
+              <span class="cd-name">Seconds</span>
+            </div>
+          </div>
+
+          <div class="countdown-actions">
+            <button id="add-calendar-btn" class="btn-secondary" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Save to Calendar (.ics)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Die-Cut Boarding Pass -->
+      <div class="boarding-section reveal-item">
+        <div class="section-label-row">
+          <span class="section-tag">YOUR TICKET</span>
+          <h3 class="section-heading">Gate 1 — Departure to London</h3>
+        </div>
+
+        <div id="boarding-pass" class="boarding-pass">
+          <!-- Main ticket left -->
+          <div class="bp-main">
+            <div class="bp-top-bar">
+              <div class="bp-airline">
+                <span class="bp-plane-badge" aria-hidden="true">✈</span>
+                <div>
+                  <span class="bp-brand">LONDON BOUND AIRWAYS</span>
+                  <span class="bp-subbrand">VIP SURPRISE BOARDING PASS</span>
+                </div>
+              </div>
+              <span class="bp-class-tag">FIRST CLASS · ♥</span>
+            </div>
+
+            <div class="bp-route">
+              <div class="bp-city">
+                <span class="bp-code">HOME</span>
+                <span class="bp-city-name">Bags Packed</span>
+              </div>
+              <div class="bp-flight-arc" aria-hidden="true">
+                <span class="bp-dot"></span>
+                <span class="bp-dash-line"></span>
+                <span class="bp-plane-mid">✈</span>
+                <span class="bp-dash-line"></span>
+                <span class="bp-dot"></span>
+              </div>
+              <div class="bp-city bp-city--right">
+                <span class="bp-code">LON</span>
+                <span class="bp-city-name">London, UK</span>
+              </div>
+            </div>
+
+            <div class="bp-meta-grid">
+              <div class="bp-field">
+                <span class="bp-label">PASSENGER</span>
+                <span class="bp-val">INÊS</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-label">DATES</span>
+                <span class="bp-val">21 – 26 JAN</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-label">GATE</span>
+                <span class="bp-val">GATE 1</span>
+              </div>
+              <div class="bp-field">
+                <span class="bp-label">COMPANION</span>
+                <span class="bp-val">YOUR FAVOURITE PERSON</span>
+              </div>
+            </div>
+
+            <!-- Interactive Passport Stamp overlay -->
+            <div id="passport-stamp" class="passport-stamp" aria-hidden="true">
+              <div class="stamp-outer-ring">
+                <span class="stamp-top">★ LONDON BOUND ★</span>
+                <span class="stamp-mid">APPROVED</span>
+                <span class="stamp-bot">21 – 26 JAN · VIP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Perforated tear divider -->
+          <div class="bp-divider" aria-hidden="true"></div>
+
+          <!-- Ticket stub right -->
+          <div class="bp-stub">
+            <div class="bp-stub-header">
+              <span class="bp-label">BOARDING STUB</span>
+              <span class="bp-stub-flight">GATE 1 · LON</span>
+            </div>
+            <div class="bp-stub-details">
+              <div><span class="bp-label">INCLUDED</span><span class="bp-val-sm">London · WB Studio · Mamma Mia!</span></div>
+              <div><span class="bp-label">DRESS CODE</span><span class="bp-val-sm">Warm Scarf &amp; Dancing Shoes</span></div>
+            </div>
+            <button id="stamp-passport-btn" class="stamp-btn" type="button">
+              <span id="stamp-btn-text">Stamp My Passport ✓</span>
+            </button>
+            <div class="bp-barcode" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Three Chapters Scrapbook (Featuring Real Stills from the Video!) -->
+      <div class="chapters-section reveal-item">
+        <div class="section-label-row">
+          <span class="section-tag">OUR ITINERARY HIGHLIGHTS</span>
+          <h3 class="section-heading">Three Chapters of Our Trip</h3>
+          <p class="section-sub">Every scene from your film, brought to life in London.</p>
+        </div>
+
+        <div class="polaroid-grid">
+          <!-- Chapter 1: London -->
+          <article class="polaroid-card tilt-left">
+            <div class="washi-tape tape-red" aria-hidden="true"></div>
+            <div class="polaroid-photo-wrap">
+              <img src="assets/still-london.jpg" alt="Strolling through London past Big Ben, a red double-decker bus, and the London Eye" loading="lazy" />
+              <span class="chapter-pill">Chapter 01</span>
+            </div>
+            <div class="polaroid-content">
+              <span class="polaroid-tag">THE CITY</span>
+              <h4>London Calling</h4>
+              <p>
+                Big Ben chimes, iconic red double-decker buses, Tower Bridge walks along the Thames, cozy winter cafés, and five unforgettable days wandering London together.
+              </p>
+              <ul class="highlight-tags">
+                <li>Big Ben &amp; Westminster</li>
+                <li>Red Buses &amp; Phone Boxes</li>
+                <li>Tower Bridge Strolls</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Chapter 2: Warner Bros. Studio Tour -->
+          <article class="polaroid-card tilt-right">
+            <div class="washi-tape tape-gold" aria-hidden="true"></div>
+            <div class="polaroid-photo-wrap">
+              <img src="assets/still-hogwarts.jpg" alt="Inside Warner Bros. Studio Tour London — The Making of Harry Potter with Sorting Hat, wand, and VIP entry tickets" loading="lazy" />
+              <span class="chapter-pill pill-magic">Chapter 02</span>
+            </div>
+            <div class="polaroid-content">
+              <span class="polaroid-tag">THE MAGIC</span>
+              <h4>Warner Bros. Studio Tour London</h4>
+              <p>
+                <em>The Making of Harry Potter!</em> Stepping through the Great Hall doors, boarding Platform 9¾, wandering Diagon Alley, sipping Butterbeer, and seeing the real movie magic up close.
+              </p>
+              <ul class="highlight-tags">
+                <li>The Great Hall</li>
+                <li>Platform 9¾ &amp; Diagon Alley</li>
+                <li>Butterbeer &amp; Potions</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Chapter 3: Mamma Mia! The Party -->
+          <article class="polaroid-card tilt-left-sm">
+            <div class="washi-tape tape-rose" aria-hidden="true"></div>
+            <div class="polaroid-photo-wrap">
+              <img src="assets/still-mammamia.jpg" alt="Toasting wine glasses with confetti at Mamma Mia! The Party ABBA-themed Greek taverna dinner" loading="lazy" />
+              <span class="chapter-pill pill-party">Chapter 03</span>
+            </div>
+            <div class="polaroid-content">
+              <span class="polaroid-tag">THE PLOT-TWIST DINNER</span>
+              <h4>Mamma Mia! The Party</h4>
+              <p>
+                Our surprise night out at Nikos' Taverna — a Mediterranean feast under bougainvillea and glowing lanterns, live ABBA music, clinking glasses, and singing &amp; dancing the night away!
+              </p>
+              <ul class="highlight-tags">
+                <li>Four-Course Greek Feast</li>
+                <li>Live ABBA Performers</li>
+                <li>Disco After-Party</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Final Love Keepsake Card & Replay Controls -->
+      <footer class="keepsake-footer reveal-item">
+        <div class="finale-card">
+          <div class="finale-photo-thumb">
+            <img src="assets/still-savethedate.jpg" alt="Save the Date — 21 to 26 January" loading="lazy" />
+          </div>
+          <div class="finale-copy">
+            <span class="finale-script">Here's to us, Inês ♥</span>
+            <h3>I can't wait to live every single second of this trip with you.</h3>
+            <p>
+              From our first step out of Gate 1 to casting spells at Hogwarts and singing <em>Dancing Queen</em> at the top of our lungs — pack light, bring your biggest smile, and leave the rest to me.
+            </p>
+            <div class="finale-actions">
+              <button id="replay-video-btn" class="btn-primary" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span>Watch the Film Again</span>
+              </button>
+              <button id="more-confetti-btn" class="btn-secondary" type="button">
+                <span>Throw More Confetti 🎉</span>
+              </button>
+              <button id="rewrap-bottom-btn" class="btn-ghost" type="button">
+                <span>Re-wrap the Gift 🎁</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
