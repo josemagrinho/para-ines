@@ -1,18 +1,21 @@
-# A Little Surprise for Inês
+# Uma Pequena Surpresa para a Inês
 
-A handcrafted, spoiler-free gift webpage built around `Video Inês.mov` to reveal a surprise winter trip to London (21–26 January), including **Warner Bros. Studio Tour London — The Making of Harry Potter** and **Mamma Mia! The Party**.
+Página de presente interativa e sem spoilers construída em torno de `Video Inês.mov`, para revelar uma viagem surpresa de inverno a Londres (21 a 26 de janeiro), incluindo o **Warner Bros. Studio Tour London — The Making of Harry Potter** e o **Mamma Mia! The Party**.
 
-## How the Reveal Works
+## Como funciona a revelação
 
-1. **Sealed Gift Envelope** — 100% spoiler-free (including WhatsApp/iMessage link previews) with a crimson wax seal and paper-craft bunting.
-2. **Anticipation Note** — Slides out after breaking the seal with three non-spoiling clues and a sound-on reminder.
-3. **Fairy-Lit Cinema Stage** — Plays the surprise video (`assets/video-ines.mp4`) immediately with sound under warm glowing fairy lights.
-4. **Unlocked Keepsake Scrapbook** — Unlocks automatically with confetti when the video ends, revealing:
-   - **Save the Date (21 to 26 January)** banner, live countdown, and `.ics` calendar download
-   - Interactive **Gate 1 — London Bound** boarding pass with a clickable passport stamp
-   - Three Polaroid scrapbook cards using stills from the film (London, Warner Bros. Studio Tour, and Mamma Mia! The Party)
+1. **Envelope Selado** — 100% sem spoilers (incluindo pré-visualizações de WhatsApp/iMessage), com selo de cera interativo e bandeirolas de papel.
+2. **Cartão de Antecipação** — Surge após abrir o selo, com três pistas misteriosas e lembrete para ligar o som.
+3. **Palco de Cinema com Luzes Cintilantes** — Reproduz o vídeo (`assets/video-ines.mp4`) logo com som.
+4. **Recordação Desbloqueada** — Desbloqueia automaticamente com confetes no final do vídeo, revelando:
+   - Faixa **Guarda a Data (21 a 26 de Janeiro)**, contagem decrescente ao vivo e botão para guardar no calendário (`.ics`)
+   - **Cartão de Embarque (Porta 1 — Londres)** interativo com carimbo de passaporte
+   - Três cartões Polaroid com frames reais do vídeo (Londres, Warner Bros. Studio Tour e Mamma Mia! The Party)
 
-## Easy Customizations
+## Deploy automático (GitHub Actions)
 
-- **Edit any copy or dates:** Open `index.html` and `script.js` (look for `getNextTripDates()` for the countdown/calendar date).
-- **Connect a custom domain later:** Go to your GitHub repo **Settings → Pages → Custom domain**, enter your domain, and point your DNS records to GitHub Pages.
+Qualquer push para a branch `main` aciona automaticamente o workflow [deploy.yml](.github/workflows/deploy.yml) e publica a versão mais recente no GitHub Pages.
+
+## Domínio personalizado
+
+Quando quiseres associar um domínio próprio, basta ir a **Settings → Pages → Custom domain** no repositório do GitHub e configurar os registos DNS.

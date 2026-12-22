@@ -1,9 +1,9 @@
 /* ==========================================================================
-   A Little Surprise for Inês — Interactive Gift & Keepsake Experience
+   Uma Pequena Surpresa para a Inês — Experiência Interativa de Presente
    ========================================================================== */
 
 (() => {
-  // ---- DOM References ----
+  // ---- Referências DOM ----
   const body = document.body;
   const stageEnvelope = document.getElementById('stage-envelope');
   const stageNote = document.getElementById('stage-note');
@@ -42,17 +42,17 @@
   let isPassportStamped = false;
 
   // =========================================================================
-  // 1. PAPER-CRAFT CONFETTI ENGINE (Matches the video's confetti palette!)
+  // 1. MOTOR DE CONFETES EM PAPEL (Paleta inspirada no vídeo)
   // =========================================================================
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas.getContext('2d');
   const CONFETTI_COLORS = [
-    '#D94B52', // London crimson
-    '#E8B44C', // Fairy-light gold
-    '#52A3AE', // Sky teal
-    '#DF6B8F', // Bougainvillea pink
-    '#F5E5C6', // Cream paper
-    '#F28B50', // Warm lantern orange
+    '#D94B52', // Vermelho de Londres
+    '#E8B44C', // Dourado das luzes
+    '#52A3AE', // Azul-petróleo do céu
+    '#DF6B8F', // Rosa buganvília
+    '#F5E5C6', // Papel creme
+    '#F28B50', // Laranja lanterna
   ];
 
   let particles = [];
@@ -143,7 +143,7 @@
   }
 
   // =========================================================================
-  // 2. ACT I -> ACT II: UNWRAPPING THE GIFT ENVELOPE
+  // 2. ATO I -> ATO II: ABRIR O ENVELOPE DE PRESENTE
   // =========================================================================
   function openEnvelope() {
     if (isEnvelopeOpening) return;
@@ -168,7 +168,7 @@
   openEnvelopeTextBtn.addEventListener('click', openEnvelope);
 
   // =========================================================================
-  // 3. ACT II -> ACT III: ENTERING THE FAIRY-LIT VIDEO STAGE
+  // 3. ATO II -> ATO III: ENTRAR NO PALCO DO VÍDEO
   // =========================================================================
   function enterCinemaAndPlay() {
     stageNote.hidden = true;
@@ -185,7 +185,7 @@
           videoPlayOverlay.hidden = true;
         })
         .catch(() => {
-          // If the browser blocks autoplay with sound, show our friendly big play button
+          // Caso o browser bloqueie autoplay com som, mostra o botão de play
           videoPlayOverlay.hidden = false;
         });
     }
@@ -201,22 +201,22 @@
   video.addEventListener('play', () => {
     videoPlayOverlay.hidden = true;
     if (!isKeepsakeUnlocked) {
-      videoStatusText.textContent = 'Enjoy the film ✨';
+      videoStatusText.textContent = 'Aproveita o filme ✨';
     }
   });
 
   // =========================================================================
-  // 4. ACT III -> ACT IV: UNLOCKING THE KEEPSAKE SCRAPBOOK
+  // 4. ATO III -> ATO IV: DESBLOQUEAR A RECORDAÇÃO
   // =========================================================================
   function unlockKeepsake({ scrollToSection = true, celebrate = true } = {}) {
     const firstUnlock = !isKeepsakeUnlocked;
     isKeepsakeUnlocked = true;
 
-    // Transition smoothly back to warm scrapbook paper while keeping video playable at top
+    // Volta suavemente ao fundo de papel mantendo o vídeo acessível no topo
     body.classList.remove('mode-cinema');
     keepsake.hidden = false;
-    videoStatusText.textContent = 'Surprise unlocked! Scroll down for your keepsake 🎉';
-    unlockBtnLabel.textContent = 'Jump to your keepsake ↓';
+    videoStatusText.textContent = 'Surpresa desbloqueada! Faz scroll para veres tudo 🎉';
+    unlockBtnLabel.textContent = 'Ir para a tua recordação ↓';
 
     if (celebrate && firstUnlock) {
       launchConfetti({ count: 140, originY: 0.35, spread: 1.15 });
@@ -241,12 +241,12 @@
   });
 
   // =========================================================================
-  // 5. LIVE COUNTDOWN TO 21 JANUARY
+  // 5. CONTAGEM DECRESCENTE PARA 21 DE JANEIRO
   // =========================================================================
   function getNextTripDates() {
     const now = new Date();
     let year = now.getFullYear();
-    // Trip is 21 to 26 January (month index 0)
+    // Viagem de 21 a 26 de Janeiro (mês 0)
     const tripEnd = new Date(year, 0, 27, 0, 0, 0);
     if (now >= tripEnd) {
       year += 1;
@@ -265,7 +265,7 @@
     const diff = tripDates.start.getTime() - now.getTime();
 
     if (diff <= 0) {
-      countdownHeading.textContent = "IT'S LONDON TIME!";
+      countdownHeading.textContent = 'CHEGOU A HORA DE LONDRES!';
       cdDays.textContent = '00';
       cdHours.textContent = '00';
       cdMins.textContent = '00';
@@ -289,19 +289,19 @@
   window.setInterval(updateCountdown, 1000);
 
   // =========================================================================
-  // 6. INTERACTIVE EXTRAS: PASSPORT STAMP, CALENDAR (.ICS), REPLAY, RE-WRAP
+  // 6. EXTRAS INTERATIVOS: CARIMBO, CALENDÁRIO (.ICS), REVER E REEMBRULHAR
   // =========================================================================
   stampPassportBtn.addEventListener('click', () => {
     isPassportStamped = !isPassportStamped;
     if (isPassportStamped) {
       passportStamp.classList.add('is-visible');
       stampPassportBtn.classList.add('is-stamped');
-      stampBtnText.textContent = 'Passport Stamped! 🇬🇧';
+      stampBtnText.textContent = 'Passaporte Carimbado! 🇬🇧';
       launchConfetti({ count: 65, originY: 0.52, spread: 0.9 });
     } else {
       passportStamp.classList.remove('is-visible');
       stampPassportBtn.classList.remove('is-stamped');
-      stampBtnText.textContent = 'Stamp My Passport ✓';
+      stampBtnText.textContent = 'Carimbar o Passaporte ✓';
     }
   });
 
@@ -310,15 +310,15 @@
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//London Surprise for Ines//EN',
+      'PRODID:-//Surpresa Londres Ines//PT',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
-      `UID:london-surprise-ines-${y}@keepsake`,
+      `UID:surpresa-londres-ines-${y}@recordacao`,
       `DTSTART;VALUE=DATE:${y}0121`,
       `DTEND;VALUE=DATE:${y}0127`,
-      'SUMMARY:London Surprise Trip! ✨🇬🇧',
-      'LOCATION:London, United Kingdom',
-      'DESCRIPTION:Our winter London adventure — Warner Bros. Studio Tour (The Making of Harry Potter), Mamma Mia! The Party, and five unforgettable days together!',
+      'SUMMARY:Viagem Surpresa a Londres! ✨🇬🇧',
+      'LOCATION:Londres, Reino Unido',
+      'DESCRIPTION:A nossa aventura de inverno em Londres — Warner Bros. Studio Tour (The Making of Harry Potter), Mamma Mia! The Party e cinco dias inesquecíveis juntos!',
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
@@ -327,7 +327,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `london-surprise-${y}.ics`;
+    link.download = `surpresa-londres-${y}.ics`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -361,9 +361,9 @@
     envelopeCard.classList.remove('is-opening');
     passportStamp.classList.remove('is-visible');
     stampPassportBtn.classList.remove('is-stamped');
-    stampBtnText.textContent = 'Stamp My Passport ✓';
-    videoStatusText.textContent = 'Watch to the end to unlock your keepsake';
-    unlockBtnLabel.textContent = 'Already watched? Reveal keepsake ↓';
+    stampBtnText.textContent = 'Carimbar o Passaporte ✓';
+    videoStatusText.textContent = 'Vê até ao fim para desbloquear a tua recordação';
+    unlockBtnLabel.textContent = 'Já viste o filme? Revelar recordação ↓';
 
     body.classList.remove('mode-cinema');
     stageNote.hidden = true;

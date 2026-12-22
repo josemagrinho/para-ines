@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Spoiler-free title & link previews for WhatsApp / iMessage -->
-  <title>A Little Surprise for Inês</title>
-  <meta name="description" content="Special delivery for Inês. Tap to break the wax seal and open your surprise." />
-  <meta property="og:title" content="For Inês — Special Delivery" />
-  <meta property="og:description" content="Tap to break the seal and unwrap your surprise…" />
+  <!-- Título e pré-visualização sem spoilers para WhatsApp / iMessage -->
+  <title>Uma Pequena Surpresa para a Inês</title>
+  <meta name="description" content="Entrega especial para a Inês. Toca para quebrar o selo de cera e abrir a tua surpresa." />
+  <meta property="og:title" content="Para a Inês — Entrega Especial" />
+  <meta property="og:description" content="Toca para quebrar o selo e descobrir a tua surpresa…" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#FBF5E8" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-  <!-- Fonts matching the video's handcrafted storybook & vintage banner personality -->
+  <!-- Fontes alinhadas com o estilo artesanal e vintage do vídeo -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -22,15 +22,15 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="mode-paper">
-  <!-- Full-viewport paper confetti canvas -->
+  <!-- Canvas de confetes em ecrã inteiro -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Subtle starry twilight layer (fades in during the video stage) -->
+  <!-- Céu estrelado (aparece suavemente durante o vídeo) -->
   <div class="twilight-sky" aria-hidden="true">
     <div class="stars-layer"></div>
   </div>
 
-  <!-- Festive paper-craft bunting along the top (echoes the video's finale) -->
+  <!-- Bandeirolas de papel festivas no topo -->
   <header class="bunting-header" aria-hidden="true">
     <svg class="bunting-svg" viewBox="0 0 1200 76" preserveAspectRatio="none">
       <path d="M -20 8 Q 300 48 600 18 Q 900 50 1220 8" fill="none" stroke="#9B8269" stroke-width="2" stroke-dasharray="4 3" opacity="0.65" />
@@ -56,31 +56,31 @@
     </svg>
   </header>
 
-  <!-- Subtle floating reset pill when past stage 1 -->
-  <button id="rewrap-top-btn" class="floating-pill" type="button" hidden aria-label="Re-wrap the gift">
+  <!-- Botão discreto para voltar a embrulhar o presente -->
+  <button id="rewrap-top-btn" class="floating-pill" type="button" hidden aria-label="Voltar a embrulhar o presente">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <polyline points="1 4 1 10 7 10"></polyline>
       <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
     </svg>
-    <span>Re-wrap gift</span>
+    <span>Voltar a embrulhar</span>
   </button>
 
   <main class="page-shell">
     <!-- =========================================================
-         ACT I: THE SEALED GIFT ENVELOPE (100% SPOILER-FREE)
+         ATO I: O ENVELOPE SELADO (100% SEM SPOILERS)
          ========================================================= -->
-    <section id="stage-envelope" class="stage stage--active" aria-label="Wrapped gift envelope">
+    <section id="stage-envelope" class="stage stage--active" aria-label="Envelope de presente selado">
       <div class="stage-intro">
         <span class="pill-badge">
           <span class="pill-dot" aria-hidden="true"></span>
-          Special Delivery · Handle with Curiosity
+          Entrega Especial · Abrir com Curiosidade
         </span>
-        <h1 class="hero-title">You've got mail, <em>Inês</em></h1>
-        <p class="hero-subtitle">A little gift is waiting inside. Make sure your sound is on before you open it.</p>
+        <h1 class="hero-title">Tens correio, <em>Inês</em></h1>
+        <p class="hero-subtitle">Há uma pequena surpresa à tua espera lá dentro. Certifica-te de que tens o som ligado antes de abrir.</p>
       </div>
 
       <div class="envelope-scene">
-        <!-- Decorative floating paper clouds (paper-craft motif from the video) -->
+        <!-- Nuvens decorativas em papel recortado -->
         <svg class="paper-cloud cloud-left" viewBox="0 0 160 80" aria-hidden="true">
           <path d="M26 64 H134 C147 64 156 55 156 44 C156 34 148 26 138 25 C135 12 123 4 109 4 C96 4 85 11 80 22 C75 18 68 16 61 16 C45 16 33 27 32 42 C22 43 14 50 14 57 C14 61 19 64 26 64 Z" fill="#FFFDF8" />
         </svg>
@@ -88,53 +88,53 @@
           <path d="M26 64 H134 C147 64 156 55 156 44 C156 34 148 26 138 25 C135 12 123 4 109 4 C96 4 85 11 80 22 C75 18 68 16 61 16 C45 16 33 27 32 42 C22 43 14 50 14 57 C14 61 19 64 26 64 Z" fill="#FFFDF8" />
         </svg>
 
-        <div id="envelope-card" class="envelope" role="region" aria-label="Sealed gift envelope for Inês">
-          <!-- Airmail frame stripes -->
+        <div id="envelope-card" class="envelope" role="region" aria-label="Envelope selado para a Inês">
+          <!-- Moldura de correio aéreo -->
           <div class="envelope-airmail-border" aria-hidden="true"></div>
 
-          <!-- Inner peeking stationery card -->
+          <!-- Cartão interior que espreita ao abrir -->
           <div class="envelope-letter-peek" aria-hidden="true">
             <div class="peek-lines">
               <span></span><span></span><span></span>
             </div>
           </div>
 
-          <!-- Envelope front pocket -->
+          <!-- Corpo do envelope -->
           <div class="envelope-body">
-            <!-- Vintage postage stamp -->
+            <!-- Selo postal vintage -->
             <div class="postage-stamp" aria-hidden="true">
               <div class="stamp-inner">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
                 </svg>
-                <span class="stamp-label">FIRST CLASS</span>
-                <span class="stamp-sub">WITH LOVE</span>
+                <span class="stamp-label">CORREIO AZUL</span>
+                <span class="stamp-sub">COM AMOR</span>
               </div>
             </div>
 
-            <!-- Postmark rings -->
+            <!-- Carimbo postal -->
             <div class="postmark" aria-hidden="true">
-              <span>PRIORITY</span>
-              <span>SURPRISE</span>
+              <span>PRIORITÁRIO</span>
+              <span>SURPRESA</span>
             </div>
 
-            <!-- Handwritten recipient address -->
+            <!-- Morada manuscrita -->
             <div class="envelope-address">
-              <span class="address-to">TO:</span>
+              <span class="address-to">PARA:</span>
               <span class="address-name">Inês</span>
-              <span class="address-note">Do not peek until sound is on!</span>
+              <span class="address-note">Não espreites sem ligar o som!</span>
             </div>
 
-            <!-- Ribbon twine -->
+            <!-- Fita entrançada -->
             <div class="ribbon-h" aria-hidden="true"></div>
             <div class="ribbon-v" aria-hidden="true"></div>
           </div>
 
-          <!-- Envelope top triangular flap -->
+          <!-- Aba superior do envelope -->
           <div class="envelope-flap" aria-hidden="true"></div>
 
-          <!-- Interactive Wax Seal Button -->
-          <button id="wax-seal-btn" class="wax-seal" type="button" aria-label="Tap the wax seal to open your gift">
+          <!-- Selo de Cera Interativo -->
+          <button id="wax-seal-btn" class="wax-seal" type="button" aria-label="Toca no selo de cera para abrir o presente">
             <span class="wax-halo" aria-hidden="true"></span>
             <span class="wax-disc">
               <span class="wax-ring">
@@ -148,7 +148,7 @@
 
         <div class="envelope-cta-hint">
           <button id="open-envelope-text-btn" class="tap-hint-btn" type="button">
-            <span>Tap the wax seal to open</span>
+            <span>Toca no selo de cera para abrir</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
@@ -160,45 +160,45 @@
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
             </svg>
-            <span>Best experienced with sound on</span>
+            <span>Melhor experiência com o som ligado</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         ACT II: THE ANTICIPATION NOTE CARD (STILL SPOILER-FREE!)
+         ATO II: O CARTÃO DE ANTECIPAÇÃO (AINDA SEM SPOILERS!)
          ========================================================= -->
-    <section id="stage-note" class="stage" hidden aria-label="Personal note before the surprise video">
+    <section id="stage-note" class="stage" hidden aria-label="Nota pessoal antes do vídeo surpresa">
       <article class="note-card">
         <div class="washi-tape tape-top-center" aria-hidden="true"></div>
         <div class="note-stripe-accent" aria-hidden="true"></div>
 
-        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
-        <h2 class="note-heading">Ready for an adventure, <em>Inês</em>?</h2>
+        <p class="eyebrow">UMA COISINHA PARA TI</p>
+        <h2 class="note-heading">Pronta para uma aventura, <em>Inês</em>?</h2>
 
         <div class="note-body">
           <p>
-            Pack your favourite scarf, bring your camera, and clear your calendar for a few unforgettable winter days together.
+            Prepara o teu cachecol favorito, traz a máquina fotográfica e reserva uns dias de inverno inesquecíveis na tua agenda.
           </p>
           <p>
-            Instead of just telling you what I've been planning, I made a little film to show you where we're headed — and a couple of very special nights I couldn't wait to share with you.
+            Em vez de simplesmente te contar o que andei a planear, fiz um pequeno filme para te mostrar para onde vamos — e dois momentos muito especiais que mal posso esperar por partilhar contigo.
           </p>
         </div>
 
-        <!-- Subtle non-spoiling teaser pills -->
-        <div class="mystery-clues" aria-label="Three mystery clues">
+        <!-- Três pistas misteriosas sem spoilers -->
+        <div class="mystery-clues" aria-label="Três pistas misteriosas">
           <div class="clue-chip">
             <span class="clue-num">01</span>
-            <span class="clue-text">A getaway flight</span>
+            <span class="clue-text">Uma viagem de avião</span>
           </div>
           <div class="clue-chip">
             <span class="clue-num">02</span>
-            <span class="clue-text">A touch of magic</span>
+            <span class="clue-text">Um toque de magia</span>
           </div>
           <div class="clue-chip">
             <span class="clue-num">03</span>
-            <span class="clue-text">A night to sing &amp; dance</span>
+            <span class="clue-text">Uma noite para cantar e dançar</span>
           </div>
         </div>
 
@@ -209,24 +209,24 @@
                 <polygon points="6 4 20 12 6 20 6 4"></polygon>
               </svg>
             </span>
-            <span>Press Play on Your Surprise</span>
+            <span>Carrega no Play para a Tua Surpresa</span>
           </button>
-          <span class="volume-tip">Turn your volume up — your keepsake unlocks right after!</span>
+          <span class="volume-tip">Aumenta o volume — a tua recordação desbloqueia logo a seguir!</span>
         </div>
       </article>
     </section>
 
     <!-- =========================================================
-         ACT III: THE FAIRY-LIT VIDEO SURPRISE STAGE
+         ATO III: O PALCO DE CINEMA COM LUZES CINTILANTES
          ========================================================= -->
-    <section id="stage-cinema" class="stage stage--cinema" hidden aria-label="Surprise video player">
+    <section id="stage-cinema" class="stage stage--cinema" hidden aria-label="Leitor do vídeo surpresa">
       <div class="cinema-header">
-        <span class="cinema-eyebrow">NOW PLAYING · MADE JUST FOR YOU</span>
-        <h2 class="cinema-title">Sit back, press play &amp; enjoy ✨</h2>
+        <span class="cinema-eyebrow">EM EXIBIÇÃO · FEITO SÓ PARA TI</span>
+        <h2 class="cinema-title">Senta-te, carrega no play e aproveita ✨</h2>
       </div>
 
       <div class="cinema-frame-wrap">
-        <!-- Warm glowing fairy lights draped across the top of the cinema screen -->
+        <!-- Grinalda de luzes quentes por cima do ecrã -->
         <div class="fairy-lights" aria-hidden="true">
           <svg class="fairy-wire" viewBox="0 0 800 46" preserveAspectRatio="none">
             <path d="M 0 8 Q 200 44 400 18 Q 600 44 800 8" fill="none" stroke="rgba(255,232,175,0.45)" stroke-width="2" />
@@ -251,78 +251,78 @@
               playsinline
               preload="auto"
             >
-              Your browser does not support HTML5 video.
+              O teu navegador não suporta vídeo HTML5.
             </video>
 
-            <!-- Custom big play overlay if browser paused autoplay -->
-            <button id="video-play-overlay" class="video-overlay-btn" type="button" hidden aria-label="Play surprise video">
+            <!-- Botão grande de play caso o browser bloqueie autoplay -->
+            <button id="video-play-overlay" class="video-overlay-btn" type="button" hidden aria-label="Reproduzir vídeo surpresa">
               <span class="overlay-circle">
                 <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor">
                   <polygon points="7 4 20 12 7 20 7 4"></polygon>
                 </svg>
               </span>
-              <span class="overlay-label">Tap to start the film</span>
+              <span class="overlay-label">Toca para começar o filme</span>
             </button>
           </div>
 
           <div class="cinema-caption-bar">
-            <span class="cinema-handwritten">For Inês ♥</span>
-            <span id="video-status-text" class="cinema-status">Watch to the end to unlock your keepsake</span>
+            <span class="cinema-handwritten">Para a Inês ♥</span>
+            <span id="video-status-text" class="cinema-status">Vê até ao fim para desbloquear a tua recordação</span>
           </div>
         </div>
       </div>
 
-      <!-- Subtle manual reveal link (for repeat visits or quick previewing) -->
+      <!-- Link discreto para revelar manualmente -->
       <div class="cinema-footer-controls">
         <button id="unlock-keepsake-btn" class="ghost-cinema-btn" type="button">
-          <span id="unlock-btn-label">Already watched? Reveal keepsake ↓</span>
+          <span id="unlock-btn-label">Já viste o filme? Revelar recordação ↓</span>
         </button>
       </div>
     </section>
 
     <!-- =========================================================
-         ACT IV: THE UNLOCKED KEEPSAKE SCRAPBOOK
-         (Hidden completely until the video finishes or is unlocked!)
+         ATO IV: A RECORDAÇÃO DESBLOQUEADA
+         (Oculta até o vídeo terminar ou ser revelada manualmente!)
          ========================================================= -->
-    <section id="keepsake" class="keepsake" hidden aria-label="Your London surprise keepsake">
-      <!-- Save the Date Finale Banner -->
+    <section id="keepsake" class="keepsake" hidden aria-label="A tua recordação da surpresa de Londres">
+      <!-- Faixa "Guarda a Data" -->
       <div class="save-date-hero reveal-item">
         <div class="ribbon-banner">
           <span class="ribbon-wing left" aria-hidden="true"></span>
           <div class="ribbon-core">
-            <span class="ribbon-kicker">IT'S OFFICIAL · SURPRISE UNLOCKED</span>
-            <h2 class="ribbon-title">SAVE <em>the</em> DATE</h2>
-            <p class="ribbon-dates">21 to 26 January</p>
+            <span class="ribbon-kicker">É OFICIAL · SURPRESA DESBLOQUEADA</span>
+            <h2 class="ribbon-title">GUARDA <em>a</em> DATA</h2>
+            <p class="ribbon-dates">21 a 26 de Janeiro</p>
           </div>
           <span class="ribbon-wing right" aria-hidden="true"></span>
         </div>
 
         <p class="save-date-sub">
-          We're going to <strong>London</strong> — complete with wizarding-world magic and an ABBA-fuelled Greek island party!
+          Vamos a <strong>Londres</strong> — com direito a magia do mundo de Harry Potter e a uma festa grega ao som dos ABBA!
         </p>
 
-        <!-- Live Countdown Flip-Cards -->
-        <div class="countdown-card" aria-label="Countdown to departure">
-          <p class="countdown-label" id="countdown-heading">COUNTING DOWN TO GATE 1</p>
+        <!-- Contagem decrescente ao vivo -->
+        <div class="countdown-card" aria-label="Contagem decrescente para a partida">
+          <p class="countdown-label" id="countdown-heading">CONTAGEM DECRESCENTE PARA A PORTA 1</p>
           <div class="countdown-grid">
             <div class="cd-unit">
               <span class="cd-value" id="cd-days">--</span>
-              <span class="cd-name">Days</span>
+              <span class="cd-name">Dias</span>
             </div>
             <span class="cd-sep" aria-hidden="true">:</span>
             <div class="cd-unit">
               <span class="cd-value" id="cd-hours">--</span>
-              <span class="cd-name">Hours</span>
+              <span class="cd-name">Horas</span>
             </div>
             <span class="cd-sep" aria-hidden="true">:</span>
             <div class="cd-unit">
               <span class="cd-value" id="cd-mins">--</span>
-              <span class="cd-name">Minutes</span>
+              <span class="cd-name">Minutos</span>
             </div>
             <span class="cd-sep" aria-hidden="true">:</span>
             <div class="cd-unit">
               <span class="cd-value" id="cd-secs">--</span>
-              <span class="cd-name">Seconds</span>
+              <span class="cd-name">Segundos</span>
             </div>
           </div>
 
@@ -334,37 +334,37 @@
                 <line x1="8" y1="2" x2="8" y2="6"></line>
                 <line x1="3" y1="10" x2="21" y2="10"></line>
               </svg>
-              <span>Save to Calendar (.ics)</span>
+              <span>Guardar no Calendário (.ics)</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Die-Cut Boarding Pass -->
+      <!-- Cartão de Embarque Interativo -->
       <div class="boarding-section reveal-item">
         <div class="section-label-row">
-          <span class="section-tag">YOUR TICKET</span>
-          <h3 class="section-heading">Gate 1 — Departure to London</h3>
+          <span class="section-tag">O TEU BILHETE</span>
+          <h3 class="section-heading">Porta 1 — Partida para Londres</h3>
         </div>
 
         <div id="boarding-pass" class="boarding-pass">
-          <!-- Main ticket left -->
+          <!-- Secção principal à esquerda -->
           <div class="bp-main">
             <div class="bp-top-bar">
               <div class="bp-airline">
                 <span class="bp-plane-badge" aria-hidden="true">✈</span>
                 <div>
                   <span class="bp-brand">LONDON BOUND AIRWAYS</span>
-                  <span class="bp-subbrand">VIP SURPRISE BOARDING PASS</span>
+                  <span class="bp-subbrand">CARTÃO DE EMBARQUE VIP SURPRESA</span>
                 </div>
               </div>
-              <span class="bp-class-tag">FIRST CLASS · ♥</span>
+              <span class="bp-class-tag">PRIMEIRA CLASSE · ♥</span>
             </div>
 
             <div class="bp-route">
               <div class="bp-city">
-                <span class="bp-code">HOME</span>
-                <span class="bp-city-name">Bags Packed</span>
+                <span class="bp-code">CASA</span>
+                <span class="bp-city-name">Malas Feitas</span>
               </div>
               <div class="bp-flight-arc" aria-hidden="true">
                 <span class="bp-dot"></span>
@@ -375,158 +375,158 @@
               </div>
               <div class="bp-city bp-city--right">
                 <span class="bp-code">LON</span>
-                <span class="bp-city-name">London, UK</span>
+                <span class="bp-city-name">Londres, UK</span>
               </div>
             </div>
 
             <div class="bp-meta-grid">
               <div class="bp-field">
-                <span class="bp-label">PASSENGER</span>
+                <span class="bp-label">PASSAGEIRA</span>
                 <span class="bp-val">INÊS</span>
               </div>
               <div class="bp-field">
-                <span class="bp-label">DATES</span>
+                <span class="bp-label">DATAS</span>
                 <span class="bp-val">21 – 26 JAN</span>
               </div>
               <div class="bp-field">
-                <span class="bp-label">GATE</span>
-                <span class="bp-val">GATE 1</span>
+                <span class="bp-label">PORTA</span>
+                <span class="bp-val">PORTA 1</span>
               </div>
               <div class="bp-field">
-                <span class="bp-label">COMPANION</span>
-                <span class="bp-val">YOUR FAVOURITE PERSON</span>
+                <span class="bp-label">COMPANHIA</span>
+                <span class="bp-val">A TUA PESSOA FAVORITA</span>
               </div>
             </div>
 
-            <!-- Interactive Passport Stamp overlay -->
+            <!-- Carimbo de passaporte interativo -->
             <div id="passport-stamp" class="passport-stamp" aria-hidden="true">
               <div class="stamp-outer-ring">
-                <span class="stamp-top">★ LONDON BOUND ★</span>
-                <span class="stamp-mid">APPROVED</span>
+                <span class="stamp-top">★ RUMO A LONDRES ★</span>
+                <span class="stamp-mid">APROVADO</span>
                 <span class="stamp-bot">21 – 26 JAN · VIP</span>
               </div>
             </div>
           </div>
 
-          <!-- Perforated tear divider -->
+          <!-- Picotado -->
           <div class="bp-divider" aria-hidden="true"></div>
 
-          <!-- Ticket stub right -->
+          <!-- Talão direito -->
           <div class="bp-stub">
             <div class="bp-stub-header">
-              <span class="bp-label">BOARDING STUB</span>
-              <span class="bp-stub-flight">GATE 1 · LON</span>
+              <span class="bp-label">TALÃO DE EMBARQUE</span>
+              <span class="bp-stub-flight">PORTA 1 · LON</span>
             </div>
             <div class="bp-stub-details">
-              <div><span class="bp-label">INCLUDED</span><span class="bp-val-sm">London · WB Studio · Mamma Mia!</span></div>
-              <div><span class="bp-label">DRESS CODE</span><span class="bp-val-sm">Warm Scarf &amp; Dancing Shoes</span></div>
+              <div><span class="bp-label">INCLUÍDO</span><span class="bp-val-sm">Londres · WB Studio · Mamma Mia!</span></div>
+              <div><span class="bp-label">DRESS CODE</span><span class="bp-val-sm">Cachecol Quente e Sapatos de Dança</span></div>
             </div>
             <button id="stamp-passport-btn" class="stamp-btn" type="button">
-              <span id="stamp-btn-text">Stamp My Passport ✓</span>
+              <span id="stamp-btn-text">Carimbar o Passaporte ✓</span>
             </button>
             <div class="bp-barcode" aria-hidden="true"></div>
           </div>
         </div>
       </div>
 
-      <!-- The Three Chapters Scrapbook (Featuring Real Stills from the Video!) -->
+      <!-- Os Três Capítulos da Viagem (com frames reais do vídeo!) -->
       <div class="chapters-section reveal-item">
         <div class="section-label-row">
-          <span class="section-tag">OUR ITINERARY HIGHLIGHTS</span>
-          <h3 class="section-heading">Three Chapters of Our Trip</h3>
-          <p class="section-sub">Every scene from your film, brought to life in London.</p>
+          <span class="section-tag">DESTAQUES DO ROTEIRO</span>
+          <h3 class="section-heading">Três Capítulos da Nossa Viagem</h3>
+          <p class="section-sub">Cada cena do teu filme, pronta para ganhar vida em Londres.</p>
         </div>
 
         <div class="polaroid-grid">
-          <!-- Chapter 1: London -->
+          <!-- Capítulo 1: Londres -->
           <article class="polaroid-card tilt-left">
             <div class="washi-tape tape-red" aria-hidden="true"></div>
             <div class="polaroid-photo-wrap">
-              <img src="assets/still-london.jpg" alt="Strolling through London past Big Ben, a red double-decker bus, and the London Eye" loading="lazy" />
-              <span class="chapter-pill">Chapter 01</span>
+              <img src="assets/still-london.jpg" alt="Passeio por Londres junto ao Big Ben, um autocarro vermelho de dois andares e o London Eye" loading="lazy" />
+              <span class="chapter-pill">Capítulo 01</span>
             </div>
             <div class="polaroid-content">
-              <span class="polaroid-tag">THE CITY</span>
-              <h4>London Calling</h4>
+              <span class="polaroid-tag">A CIDADE</span>
+              <h4>Londres à Nossa Espera</h4>
               <p>
-                Big Ben chimes, iconic red double-decker buses, Tower Bridge walks along the Thames, cozy winter cafés, and five unforgettable days wandering London together.
+                As badaladas do Big Ben, os icónicos autocarros vermelhos de dois andares, passeios pela Tower Bridge junto ao Tamisa, cafés acolhedores de inverno e cinco dias inesquecíveis a explorar Londres juntos.
               </p>
               <ul class="highlight-tags">
-                <li>Big Ben &amp; Westminster</li>
-                <li>Red Buses &amp; Phone Boxes</li>
-                <li>Tower Bridge Strolls</li>
+                <li>Big Ben e Westminster</li>
+                <li>Autocarros Vermelhos</li>
+                <li>Passeios na Tower Bridge</li>
               </ul>
             </div>
           </article>
 
-          <!-- Chapter 2: Warner Bros. Studio Tour -->
+          <!-- Capítulo 2: Warner Bros. Studio Tour -->
           <article class="polaroid-card tilt-right">
             <div class="washi-tape tape-gold" aria-hidden="true"></div>
             <div class="polaroid-photo-wrap">
-              <img src="assets/still-hogwarts.jpg" alt="Inside Warner Bros. Studio Tour London — The Making of Harry Potter with Sorting Hat, wand, and VIP entry tickets" loading="lazy" />
-              <span class="chapter-pill pill-magic">Chapter 02</span>
+              <img src="assets/still-hogwarts.jpg" alt="No Warner Bros. Studio Tour London — The Making of Harry Potter com o Chapéu Selecionador, varinha e bilhetes VIP" loading="lazy" />
+              <span class="chapter-pill pill-magic">Capítulo 02</span>
             </div>
             <div class="polaroid-content">
-              <span class="polaroid-tag">THE MAGIC</span>
+              <span class="polaroid-tag">A MAGIA</span>
               <h4>Warner Bros. Studio Tour London</h4>
               <p>
-                <em>The Making of Harry Potter!</em> Stepping through the Great Hall doors, boarding Platform 9¾, wandering Diagon Alley, sipping Butterbeer, and seeing the real movie magic up close.
+                <em>The Making of Harry Potter!</em> Entrar no Grande Salão, embarcar na Plataforma 9¾, passear pelo Beco Diagonal, provar Butterbeer e descobrir de perto toda a magia dos filmes.
               </p>
               <ul class="highlight-tags">
-                <li>The Great Hall</li>
-                <li>Platform 9¾ &amp; Diagon Alley</li>
-                <li>Butterbeer &amp; Potions</li>
+                <li>O Grande Salão</li>
+                <li>Plataforma 9¾ e Beco Diagonal</li>
+                <li>Butterbeer e Poções</li>
               </ul>
             </div>
           </article>
 
-          <!-- Chapter 3: Mamma Mia! The Party -->
+          <!-- Capítulo 3: Mamma Mia! The Party -->
           <article class="polaroid-card tilt-left-sm">
             <div class="washi-tape tape-rose" aria-hidden="true"></div>
             <div class="polaroid-photo-wrap">
-              <img src="assets/still-mammamia.jpg" alt="Toasting wine glasses with confetti at Mamma Mia! The Party ABBA-themed Greek taverna dinner" loading="lazy" />
-              <span class="chapter-pill pill-party">Chapter 03</span>
+              <img src="assets/still-mammamia.jpg" alt="A brindar com confetes no jantar temático dos ABBA no Mamma Mia! The Party" loading="lazy" />
+              <span class="chapter-pill pill-party">Capítulo 03</span>
             </div>
             <div class="polaroid-content">
-              <span class="polaroid-tag">THE PLOT-TWIST DINNER</span>
+              <span class="polaroid-tag">O JANTAR SURPRESA</span>
               <h4>Mamma Mia! The Party</h4>
               <p>
-                Our surprise night out at Nikos' Taverna — a Mediterranean feast under bougainvillea and glowing lanterns, live ABBA music, clinking glasses, and singing &amp; dancing the night away!
+                A nossa noite surpresa na Taberna do Nikos — um jantar mediterrânico sob buganvílias e lanternas iluminadas, música dos ABBA ao vivo, brindes e muita dança pela noite dentro!
               </p>
               <ul class="highlight-tags">
-                <li>Four-Course Greek Feast</li>
-                <li>Live ABBA Performers</li>
-                <li>Disco After-Party</li>
+                <li>Jantar Grego de 4 Pratos</li>
+                <li>Música dos ABBA ao Vivo</li>
+                <li>Festa Disco</li>
               </ul>
             </div>
           </article>
         </div>
       </div>
 
-      <!-- Final Love Keepsake Card & Replay Controls -->
+      <!-- Cartão Final e Controlos -->
       <footer class="keepsake-footer reveal-item">
         <div class="finale-card">
           <div class="finale-photo-thumb">
-            <img src="assets/still-savethedate.jpg" alt="Save the Date — 21 to 26 January" loading="lazy" />
+            <img src="assets/still-savethedate.jpg" alt="Guarda a Data — 21 a 26 de Janeiro" loading="lazy" />
           </div>
           <div class="finale-copy">
-            <span class="finale-script">Here's to us, Inês ♥</span>
-            <h3>I can't wait to live every single second of this trip with you.</h3>
+            <span class="finale-script">Um brinde a nós, Inês ♥</span>
+            <h3>Mal posso esperar por viver cada segundo desta viagem contigo.</h3>
             <p>
-              From our first step out of Gate 1 to casting spells at Hogwarts and singing <em>Dancing Queen</em> at the top of our lungs — pack light, bring your biggest smile, and leave the rest to me.
+              Desde o primeiro passo na Porta 1 até aos feitiços em Hogwarts e a cantar <em>Dancing Queen</em> a plenos pulmões — traz o teu maior sorriso e deixa o resto comigo.
             </p>
             <div class="finale-actions">
               <button id="replay-video-btn" class="btn-primary" type="button">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <polygon points="6 4 20 12 6 20 6 4"></polygon>
                 </svg>
-                <span>Watch the Film Again</span>
+                <span>Ver o Filme Outra Vez</span>
               </button>
               <button id="more-confetti-btn" class="btn-secondary" type="button">
-                <span>Throw More Confetti 🎉</span>
+                <span>Lançar Mais Confetes 🎉</span>
               </button>
               <button id="rewrap-bottom-btn" class="btn-ghost" type="button">
-                <span>Re-wrap the Gift 🎁</span>
+                <span>Voltar a Embrulhar 🎁</span>
               </button>
             </div>
           </div>
